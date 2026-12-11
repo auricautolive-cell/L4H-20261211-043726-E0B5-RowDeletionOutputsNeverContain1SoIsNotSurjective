@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Setup: a numerical set is a cofinite $U\\subseteq\\mathbb N_0$ with $0\\in U$; it is proper if $U\\ne\\mathbb N_0$, with gaps $G(U)=\\mathbb N_0\\setminus U$, Frobenius number $F(U)=\\max G(U)$ and genus $g(U)=|G(U)|$. A numerical semigroup is a numerical set closed under addition; $PF(S)=\\{f\\in G(S): f+s\\in S\\ \\forall s\\in S\\setminus\\{0\\}\\}$, $t(S)=|PF(S)|$, and $S$ is almost symmetric if it is proper with $2g(S)=F(S)+t(S)$. A proper numerical set $U$ is symmetric if for every $0\\le a\\le F(U)$ exactly one of $a$, $F(U)-a$ lies in $U$. The row-deletion map $\\Phi$ is: $D(S)=PF(S)\\setminus\\{F(S)\\}$ and $G(\\Phi(S))=\\{r-|\\{d\\in D(S):d<r\\}| : r\\in G(S)\\setminus D(S)\\}$, used for every proper numerical semigroup $S$. Statement: (i) for every proper numerical semigroup $S$, $1\\notin\\Phi(S)$. (ii) Consequently, not every symmetric numerical set $T$ equals $\\Phi(S)$ for some proper almost symmetric numerical semigroup $S$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- Source §1: a numerical set is a cofinite subset of ℕ₀ containing 0.\ndef IsNumSet (U : Set ℕ) : Prop := 0 ∈ U ∧ (Uᶜ).Finite\n\n-- Source §1: a numerical semigroup is a numerical set closed under addition.\ndef IsNumSemigroup (S : Set ℕ) : Prop := IsNumSet S ∧ ∀ a ∈ S, ∀ b ∈ S, a + b ∈ S\n\n-- Source §1: proper means U ≠ ℕ₀.\ndef IsProper (U : Set ℕ) : Prop := U ≠ Set.univ\n\n-- Source §1: genus g(U) = |G(U)|, G(U) = ℕ₀ \\ U.\nnoncomputable def genus (U : Set ℕ) : ℕ := (Uᶜ).ncard\n\n-- Source §1: Frobenius number F(U) = max G(U).\nnoncomputable def frob (U : Set ℕ) : ℕ := sSup (Uᶜ)\n\n-- Source §1: PF(S) = {f ∈ G(S) : f + s ∈ S for every s ∈ S \\ {0}}.\ndef PF (S : Set ℕ) : Set ℕ := {f | f ∉ S ∧ ∀ s ∈ S, s ≠ 0 → f + s ∈ S}\n\n-- Source §1: type t(S) = |PF(S)|.\nnoncomputable def typ (S : Set ℕ) : ℕ := (PF S).ncard\n\n-- Source §1: proper numerical semigroup with 2 g(S) = F(S) + t(S).\ndef IsAlmostSymmetric (S : Set ℕ) : Prop :=\n  IsNumSemigroup S ∧ IsProper S ∧ 2 * genus S = frob S + typ S\n\n-- Source §1: deleted labels D(S) = PF(S) \\ {F(S)}.\ndef delSet (S : Set ℕ) : Set ℕ := PF S \\ {frob S}\n\n-- Source eq. (1): G(Φ(S)) = {r - |{d ∈ D(S) : d < r}| : r ∈ G(S) \\ D(S)}.\n-- (The ℕ subtraction never truncates: the counted d satisfy 1 ≤ d < r.)\ndef phiGaps (S : Set ℕ) : Set ℕ :=\n  {n | ∃ r, r ∉ S ∧ r ∉ delSet S ∧ n = r - {d | d ∈ delSet S ∧ d < r}.ncard}\n\n-- Source §1: Φ(S) is the numerical set with gap set (1).\ndef phi (S : Set ℕ) : Set ℕ := (phiGaps S)ᶜ\n\n-- Source §1: a proper numerical set U is symmetric if exactly one of a, F(U) - a\n-- belongs to U for every integer 0 ≤ a ≤ F(U).\ndef IsSymNumSet (U : Set ℕ) : Prop :=\n  IsNumSet U ∧ IsProper U ∧ ∀ a, a ≤ frob U → (a ∈ U ↔ frob U - a ∉ U)\n\n-- T lies in the image of Φ on proper almost symmetric numerical semigroups.\ndef InImage (T : Set ℕ) : Prop := ∃ S, IsAlmostSymmetric S ∧ phi S = T\n\ndef wishpool_target_prop : Prop :=\n  (∀ S : Set ℕ, IsNumSemigroup S → IsProper S → 1 ∉ phi S) ∧\n  ¬ (∀ T : Set ℕ, IsSymNumSet T → InImage T)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-ec9ccdc59614a60d84ead6866bad1cdd4b1107eb",
+  "reading": {
+    "en": {
+      "contribution": "The proof splits into the case where 1 is a pseudo-Frobenius number of the source (then the source consists of 0 and all integers from some threshold onward, including threshold 2, where no row is deleted) and the case where 1 is not a pseudo-Frobenius number, and uses the genus and Frobenius shift identities to show that 1 is never produced as an output element. The symmetric set consisting of 0, 1 and all integers from 4 onward then witnesses non-surjectivity.",
+      "credit": "Ma and Zhang; the omission obstruction was established in their earlier note [MZ, Section 2] and is retained here. The row-deletion map and the symmetry of its output are due to Delgado, Süer and Yeşil [DSY, Theorem 4.2]; the surjectivity question is theirs.",
+      "motivation": "Delgado, Süer and Yeşil asked (Section 5, p. 9, final paragraph of their paper) whether the row-deletion map, which sends almost symmetric numerical semigroups to symmetric numerical sets, is surjective; this target is the basic part of the answer.",
+      "statement": "Setup: a numerical set is a cofinite $U\\subseteq\\mathbb N_0$ with $0\\in U$; it is proper if $U\\ne\\mathbb N_0$, with gaps $G(U)=\\mathbb N_0\\setminus U$, Frobenius number $F(U)=\\max G(U)$ and genus $g(U)=|G(U)|$. A numerical semigroup is a numerical set closed under addition; $PF(S)=\\{f\\in G(S): f+s\\in S\\ \\forall s\\in S\\setminus\\{0\\}\\}$, $t(S)=|PF(S)|$, and $S$ is almost symmetric if it is proper with $2g(S)=F(S)+t(S)$. A proper numerical set $U$ is symmetric if for every $0\\le a\\le F(U)$ exactly one of $a$, $F(U)-a$ lies in $U$. The row-deletion map $\\Phi$ is: $D(S)=PF(S)\\setminus\\{F(S)\\}$ and $G(\\Phi(S))=\\{r-|\\{d\\in D(S):d<r\\}| : r\\in G(S)\\setminus D(S)\\}$, used for every proper numerical semigroup $S$. Statement: (i) for every proper numerical semigroup $S$, $1\\notin\\Phi(S)$. (ii) Consequently, not every symmetric numerical set $T$ equals $\\Phi(S)$ for some proper almost symmetric numerical semigroup $S$.",
+      "title": "Row-deletion outputs never contain 1, so Φ is not surjective"
+    },
+    "zh": {
+      "contribution": "证明分为 1 是源的伪 Frobenius 数的情形（此时源由 0 与从某个阈值起的全部整数组成，含阈值为 2 即不删行的情形）与 1 不是伪 Frobenius 数的情形，并借助亏格与 Frobenius 数的平移恒等式证明 1 从不作为输出元素出现。由 0、1 与从 4 起的全部整数组成的对称集即为非满射的见证。",
+      "credit": "Ma 与 Zhang；该遗漏性障碍在其早先的笔记 [MZ, 第 2 节] 中已建立并在此保留。行删除映射及其输出的对称性归功于 Delgado、Süer 与 Yeşil [DSY, 定理 4.2]；满射性问题亦由他们提出。",
+      "motivation": "Delgado、Süer 与 Yeşil 在其论文第 5 节第 9 页末段提出：将几乎对称数值半群映到对称数值集的行删除映射是否为满射；本目标是该问题回答的基本部分。",
+      "statement": "设定：数值集是余有限的 $U\\subseteq\\mathbb N_0$ 且 $0\\in U$；$U\\ne\\mathbb N_0$ 时称为真的，其间隙集 $G(U)=\\mathbb N_0\\setminus U$，Frobenius 数 $F(U)=\\max G(U)$，亏格 $g(U)=|G(U)|$。数值半群是对加法封闭的数值集；$PF(S)=\\{f\\in G(S): f+s\\in S\\ \\forall s\\in S\\setminus\\{0\\}\\}$，$t(S)=|PF(S)|$，若 $S$ 为真且 $2g(S)=F(S)+t(S)$ 则称几乎对称。真数值集 $U$ 称为对称的，若对每个 $0\\le a\\le F(U)$，$a$ 与 $F(U)-a$ 中恰有一个属于 $U$。行删除映射 $\\Phi$：$D(S)=PF(S)\\setminus\\{F(S)\\}$，$G(\\Phi(S))=\\{r-|\\{d\\in D(S):d<r\\}| : r\\in G(S)\\setminus D(S)\\}$，对每个真数值半群 $S$ 均如此定义。命题：(i) 对每个真数值半群 $S$，$1\\notin\\Phi(S)$。(ii) 因而并非每个对称数值集 $T$ 都形如 $\\Phi(S)$，其中 $S$ 为真几乎对称数值半群。",
+      "title": "行删除的输出从不含 1，故 Φ 不是满射"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-043726-E0B5-RowDeletionOutputsNeverContain1SoIsNotSurjective",
+  "review_scope": {
+    "boundary_cases": "Covers the case 1 ∈ PF(S) (S = O_m, including m = 2 where no row is deleted) and the case 1 ∉ PF(S).",
+    "correspondence": {
+      "conclusion": "1 ∉ Φ(S) for every proper numerical semigroup S; hence Φ from proper almost symmetric numerical semigroups to symmetric numerical sets is not surjective.",
+      "correspondence": "The shared definitions follow §1 literally: `IsNumSet` (0 ∈ U, cofinite), `PF S = {f | f ∉ S ∧ ∀ s ∈ S, s ≠ 0 → f + s ∈ S}`, `IsAlmostSymmetric` = proper numerical semigroup with `2 * genus S = frob S + typ S`, `delSet = PF S \\ {frob S}`, and `phiGaps` is eq. (1) with the ℕ subtraction never truncating (the counted deleted labels are distinct positive integers below r). The target `(∀ S, IsNumSemigroup S → IsProper S → 1 ∉ phi S) ∧ ¬ (∀ T, IsSymNumSet T → InImage T)` is exactly Theorem 1: the omission statement holds for the extended map on every proper numerical semigroup, and non-surjectivity is onto symmetric numerical sets from proper almost symmetric sources.",
+      "definitions": "Numerical set: cofinite U ⊆ N_0 with 0 ∈ U; proper if U ≠ N_0; G(U) = N_0 \\ U, F(U) = max G(U), g(U) = |G(U)|. Numerical semigroup: numerical set closed under addition. PF(S) = {f ∈ G(S) : f + s ∈ S for all s ∈ S \\ {0}}, t(S) = |PF(S)|; S is almost symmetric if it is a proper numerical semigroup with 2g(S) = F(S) + t(S). A proper numerical set U is symmetric if exactly one of a, F(U) − a lies in U for every 0 ≤ a ≤ F(U). Row-deletion map (source eq. (1), after DSY Thm 4.2): D(S) = PF(S) \\ {F(S)}, G(Φ(S)) = {r − |{d ∈ D(S) : d < r}| : r ∈ G(S) \\ D(S)}; this formula is used for every proper numerical semigroup (the extended map).",
+      "hypotheses": "(i) S is a proper numerical semigroup (almost symmetry is not needed). (ii) None.",
+      "reviewer": "site-review-ST_6A9GdzMKxYTVnL8VogH0FGRGYtX3b6qxOe32lKMc",
+      "scope": "Original curated target direct-76c5b5d29d1635c01ba33ca9 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Setup: a numerical set is a cofinite $U\\subseteq\\mathbb N_0$ with $0\\in U$; it is proper if $U\\ne\\mathbb N_0$, with gaps $G(U)=\\mathbb N_0\\setminus U$, Frobenius number $F(U)=\\max G(U)$ and genus $g(U)=|G(U)|$. A numerical semigroup is a numerical set closed under addition; $PF(S)=\\{f\\in G(S): f+s\\in S\\ \\forall s\\in S\\setminus\\{0\\}\\}$, $t(S)=|PF(S)|$, and $S$ is almost symmetric if it is proper with $2g(S)=F(S)+t(S)$. A proper numerical set $U$ is symmetric if for every $0\\le a\\le F(U)$ exactly one of $a$, $F(U)-a$ lies in $U$. The row-deletion map $\\Phi$ is: $D(S)=PF(S)\\setminus\\{F(S)\\}$ and $G(\\Phi(S))=\\{r-|\\{d\\in D(S):d<r\\}| : r\\in G(S)\\setminus D(S)\\}$, used for every proper numerical semigroup $S$. Statement: (i) for every proper numerical semigroup $S$, $1\\notin\\Phi(S)$. (ii) Consequently, not every symmetric numerical set $T$ equals $\\Phi(S)$ for some proper almost symmetric numerical semigroup $S$."
+    },
+    "dependencies": "Definition of Φ via eq. (1); elementary semigroup arguments.",
+    "domains": "S and T range over subsets of N_0.",
+    "nonvacuity": "Proper numerical semigroups exist, e.g. {0} ∪ [2,∞). The symmetric set T = {0,1} ∪ [4,∞) (source proof) is the witness for non-surjectivity.",
+    "preparer": "site-publication-ec9ccdc59614a60d84ead6866bad1cdd4b1107eb",
+    "reviewer": "site-review-ST_6A9GdzMKxYTVnL8VogH0FGRGYtX3b6qxOe32lKMc",
+    "source_sha256": "2dfbb192a666bf8655880459e1131816db6a16f4e4512dbca6cb315eea38b4c4",
+    "target_digest": "2ab8b6fa5ca85d866030efa65789b37058f6fe620da899cf3eb6a5b8aa9aedfe"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 130–133",
+    "path": "README.md",
+    "prior_credit": "Ma and Zhang; the omission obstruction was established in their earlier note [MZ, Section 2] and is retained here. The row-deletion map and the symmetry of its output are due to Delgado, Süer and Yeşil [DSY, Theorem 4.2]; the surjectivity question is theirs.",
+    "revision": "ec9ccdc59614a60d84ead6866bad1cdd4b1107eb",
+    "sha256": "2dfbb192a666bf8655880459e1131816db6a16f4e4512dbca6cb315eea38b4c4"
+  },
+  "source_digest": "2dfbb192a666bf8655880459e1131816db6a16f4e4512dbca6cb315eea38b4c4",
+  "sources": {
+    "README.md": {
+      "sha256": "2dfbb192a666bf8655880459e1131816db6a16f4e4512dbca6cb315eea38b4c4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Source §1: a numerical set is a cofinite subset of ℕ₀ containing 0.\ndef IsNumSet (U : Set ℕ) : Prop := 0 ∈ U ∧ (Uᶜ).Finite\n\n-- Source §1: a numerical semigroup is a numerical set closed under addition.\ndef IsNumSemigroup (S : Set ℕ) : Prop := IsNumSet S ∧ ∀ a ∈ S, ∀ b ∈ S, a + b ∈ S\n\n-- Source §1: proper means U ≠ ℕ₀.\ndef IsProper (U : Set ℕ) : Prop := U ≠ Set.univ\n\n-- Source §1: genus g(U) = |G(U)|, G(U) = ℕ₀ \\ U.\nnoncomputable def genus (U : Set ℕ) : ℕ := (Uᶜ).ncard\n\n-- Source §1: Frobenius number F(U) = max G(U).\nnoncomputable def frob (U : Set ℕ) : ℕ := sSup (Uᶜ)\n\n-- Source §1: PF(S) = {f ∈ G(S) : f + s ∈ S for every s ∈ S \\ {0}}.\ndef PF (S : Set ℕ) : Set ℕ := {f | f ∉ S ∧ ∀ s ∈ S, s ≠ 0 → f + s ∈ S}\n\n-- Source §1: type t(S) = |PF(S)|.\nnoncomputable def typ (S : Set ℕ) : ℕ := (PF S).ncard\n\n-- Source §1: proper numerical semigroup with 2 g(S) = F(S) + t(S).\ndef IsAlmostSymmetric (S : Set ℕ) : Prop :=\n  IsNumSemigroup S ∧ IsProper S ∧ 2 * genus S = frob S + typ S\n\n-- Source §1: deleted labels D(S) = PF(S) \\ {F(S)}.\ndef delSet (S : Set ℕ) : Set ℕ := PF S \\ {frob S}\n\n-- Source eq. (1): G(Φ(S)) = {r - |{d ∈ D(S) : d < r}| : r ∈ G(S) \\ D(S)}.\n-- (The ℕ subtraction never truncates: the counted d satisfy 1 ≤ d < r.)\ndef phiGaps (S : Set ℕ) : Set ℕ :=\n  {n | ∃ r, r ∉ S ∧ r ∉ delSet S ∧ n = r - {d | d ∈ delSet S ∧ d < r}.ncard}\n\n-- Source §1: Φ(S) is the numerical set with gap set (1).\ndef phi (S : Set ℕ) : Set ℕ := (phiGaps S)ᶜ\n\n-- Source §1: a proper numerical set U is symmetric if exactly one of a, F(U) - a\n-- belongs to U for every integer 0 ≤ a ≤ F(U).\ndef IsSymNumSet (U : Set ℕ) : Prop :=\n  IsNumSet U ∧ IsProper U ∧ ∀ a, a ≤ frob U → (a ∈ U ↔ frob U - a ∉ U)\n\n-- T lies in the image of Φ on proper almost symmetric numerical semigroups.\ndef InImage (T : Set ℕ) : Prop := ∃ S, IsAlmostSymmetric S ∧ phi S = T\n\ndef wishpool_target_prop : Prop :=\n  (∀ S : Set ℕ, IsNumSemigroup S → IsProper S → 1 ∉ phi S) ∧\n  ¬ (∀ T : Set ℕ, IsSymNumSet T → InImage T)\n",
+    "state": "preparing",
+    "target_digest": "2ab8b6fa5ca85d866030efa65789b37058f6fe620da899cf3eb6a5b8aa9aedfe"
+  },
+  "target_id": "proposition"
+}
