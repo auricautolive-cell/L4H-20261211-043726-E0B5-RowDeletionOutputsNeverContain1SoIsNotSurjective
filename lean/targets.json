@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-043726-E0B5-RowDeletionOutputsNeverContain1SoIsNotSurjective",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Setup: a numerical set is a cofinite $U\\subseteq\\mathbb N_0$ with $0\\in U$; it is proper if $U\\ne\\mathbb N_0$, with gaps $G(U)=\\mathbb N_0\\setminus U$, Frobenius number $F(U)=\\max G(U)$ and genus $g(U)=|G(U)|$. A numerical semigroup is a numerical set closed under addition; $PF(S)=\\{f\\in G(S): f+s\\in S\\ \\forall s\\in S\\setminus\\{0\\}\\}$, $t(S)=|PF(S)|$, and $S$ is almost symmetric if it is proper with $2g(S)=F(S)+t(S)$. A proper numerical set $U$ is symmetric if for every $0\\le a\\le F(U)$ exactly one of $a$, $F(U)-a$ lies in $U$. The row-deletion map $\\Phi$ is: $D(S)=PF(S)\\setminus\\{F(S)\\}$ and $G(\\Phi(S))=\\{r-|\\{d\\in D(S):d<r\\}| : r\\in G(S)\\setminus D(S)\\}$, used for every proper numerical semigroup $S$. Statement: (i) for every proper numerical semigroup $S$, $1\\notin\\Phi(S)$. (ii) Consequently, not every symmetric numerical set $T$ equals $\\Phi(S)$ for some proper almost symmetric numerical semigroup $S$.",
+          "title": "Row-deletion outputs never contain 1, so Φ is not surjective",
+          "value": "Delgado, Süer and Yeşil asked (Section 5, p. 9, final paragraph of their paper) whether the row-deletion map, which sends almost symmetric numerical semigroups to symmetric numerical sets, is surjective; this target is the basic part of the answer.\n\nThe proof splits into the case where 1 is a pseudo-Frobenius number of the source (then the source consists of 0 and all integers from some threshold onward, including threshold 2, where no row is deleted) and the case where 1 is not a pseudo-Frobenius number, and uses the genus and Frobenius shift identities to show that 1 is never produced as an output element. The symmetric set consisting of 0, 1 and all integers from 4 onward then witnesses non-surjectivity."
+        },
+        "zh": {
+          "statement": "设定：数值集是余有限的 $U\\subseteq\\mathbb N_0$ 且 $0\\in U$；$U\\ne\\mathbb N_0$ 时称为真的，其间隙集 $G(U)=\\mathbb N_0\\setminus U$，Frobenius 数 $F(U)=\\max G(U)$，亏格 $g(U)=|G(U)|$。数值半群是对加法封闭的数值集；$PF(S)=\\{f\\in G(S): f+s\\in S\\ \\forall s\\in S\\setminus\\{0\\}\\}$，$t(S)=|PF(S)|$，若 $S$ 为真且 $2g(S)=F(S)+t(S)$ 则称几乎对称。真数值集 $U$ 称为对称的，若对每个 $0\\le a\\le F(U)$，$a$ 与 $F(U)-a$ 中恰有一个属于 $U$。行删除映射 $\\Phi$：$D(S)=PF(S)\\setminus\\{F(S)\\}$，$G(\\Phi(S))=\\{r-|\\{d\\in D(S):d<r\\}| : r\\in G(S)\\setminus D(S)\\}$，对每个真数值半群 $S$ 均如此定义。命题：(i) 对每个真数值半群 $S$，$1\\notin\\Phi(S)$。(ii) 因而并非每个对称数值集 $T$ 都形如 $\\Phi(S)$，其中 $S$ 为真几乎对称数值半群。",
+          "title": "行删除的输出从不含 1，故 Φ 不是满射",
+          "value": "Delgado、Süer 与 Yeşil 在其论文第 5 节第 9 页末段提出：将几乎对称数值半群映到对称数值集的行删除映射是否为满射；本目标是该问题回答的基本部分。\n\n证明分为 1 是源的伪 Frobenius 数的情形（此时源由 0 与从某个阈值起的全部整数组成，含阈值为 2 即不删行的情形）与 1 不是伪 Frobenius 数的情形，并借助亏格与 Frobenius 数的平移恒等式证明 1 从不作为输出元素出现。由 0、1 与从 4 起的全部整数组成的对称集即为非满射的见证。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 130–133",
+        "path": "README.md",
+        "prior_credit": "Ma and Zhang; the omission obstruction was established in their earlier note [MZ, Section 2] and is retained here. The row-deletion map and the symmetry of its output are due to Delgado, Süer and Yeşil [DSY, Theorem 4.2]; the surjectivity question is theirs.",
+        "revision": "ec9ccdc59614a60d84ead6866bad1cdd4b1107eb",
+        "sha256": "2dfbb192a666bf8655880459e1131816db6a16f4e4512dbca6cb315eea38b4c4"
+      },
+      "state": "preparing",
+      "target_digest": "2ab8b6fa5ca85d866030efa65789b37058f6fe620da899cf3eb6a5b8aa9aedfe"
+    }
+  }
 }
